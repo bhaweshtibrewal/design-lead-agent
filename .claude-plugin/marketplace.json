@@ -1,0 +1,14 @@
+{
+  "name": "design-lead-agent",
+  "description": "An AI design lead that owns the look and the design system of a product: tokens, components, patterns and the quality bar. Turns a design question into rendered options, reviews every screen before it ships, keeps the app and the site consistent and plans design work for designers and writers. Use it when you need a design system, a visual direction decision, a design review gate, a theme such as dark mode or a plan for design work across a team. Not for drawing individual flows and screens (use product-designer-agent) or an automated AI-tell scan (use design-qa-reviewer-agent).",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "design-lead-agent",
+      "source": "./",
+      "description": "An AI design lead that owns the look and the design system of a product: tokens, components, patterns and the quality bar. Turns a design question into rendered options, reviews every screen before it ships, keeps the app and the site consistent and plans design work for designers and writers. Use it when you need a design system, a visual direction decision, a design review gate, a theme such as dark mode or a plan for design work across a team. Not for drawing individual flows and screens (use product-designer-agent) or an automated AI-tell scan (use design-qa-reviewer-agent)."
+    }
+  ]
+}
