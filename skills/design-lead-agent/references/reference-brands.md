@@ -12,7 +12,7 @@ A reference teaches structure. It is not a look to copy.
 ## Reference files
 
 Written descriptions of a brand's design are someone's work. Read the licence on the file itself, not only on the
-collection. Many allow use in projects and forbid publishing the file. Keep those out of public repos.
+collection. Some allow use in projects but forbid publishing the file. Keep those out of public repos.
 
 ```
 REFERENCE: <brand or file>     LICENCE: <terms>
