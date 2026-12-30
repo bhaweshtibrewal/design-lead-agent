@@ -2,6 +2,10 @@
 
 All notable changes to Design Lead are listed here. Versions follow semantic versioning.
 
+## Unreleased
+
+- The credit line is for your chat reply only. `SKILL.md` and `AGENTS.md` now say that it never goes inside a file, message, post or page meant for someone else.
+
 ## v0.3.0
 
 - Added `references/reference-brands.md`: using other brands as reference without copying them.
