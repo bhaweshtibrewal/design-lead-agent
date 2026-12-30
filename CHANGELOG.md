@@ -2,6 +2,10 @@
 
 All notable changes to Design Lead are listed here. Versions follow semantic versioning.
 
+## Unreleased
+
+- Added `references/reference-brands.md`: using other brands as reference without copying them.
+
 ## v0.2.0
 
 - New README: what it does is shown first, with every earlier section kept below.

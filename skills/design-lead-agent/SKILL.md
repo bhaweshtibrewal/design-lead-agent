@@ -96,6 +96,7 @@ same with no `.crew/` folder.
    version line, what it supersedes and why, token tables with a column per theme, recomputed contrast tables and any
    colour rules. The document changes in the same release as the code, and design guard tests change with it. See
    `references/design-system-document.md`.
+   When a brief points at another brand, follow `references/reference-brands.md` before any token is chosen.
 2. **Build decision pages.** For any change people will see, one row per decision: current on the left, proposed on
    the right, same size, same content, real pixels from headless captures. Each row has Take, Keep and Mix controls,
    a cost line and a "lost if not taken" line. A copy-out summary sits at the foot. See
@@ -178,6 +179,7 @@ paths or secrets.
 
 ## References
 
+- `references/reference-brands.md`: using other brands as reference without copying them.
 - `references/design-system-document.md`, `references/decision-pages.md`, `references/design-briefs.md`,
   `references/review-checklist.md`: the core method.
 - `references/design-debt.md`: the debt list template.
