@@ -1,12 +1,16 @@
 {
   "name": "design-lead-agent",
-  "description": "An AI design lead that owns the look and the design system of a product: tokens, components, patterns and the quality bar. Turns a design question into rendered options, reviews every screen before it ships, keeps the app and the site consistent and plans design work for designers and writers. Use it when you need a design system, a visual direction decision, a design review gate, a theme such as dark mode or a plan for design work across a team. Not for drawing individual flows and screens (use product-designer-agent) or an automated AI-tell scan (use design-qa-reviewer-agent).",
-  "version": "0.1.0",
+  "description": "Use when you need a design system, a visual direction decision, a design review before screens ship, a dark theme or a plan for design work across designers and writers. Turns a design question into options rendered at real size, checks every text colour against every surface in every theme with a script and keeps the app and the site consistent. Also for checking the build matches the approved design and bringing an out-of-date design doc in line with the code. Not for drawing individual flows and screens (use product-designer-agent) or for an automated AI-tell scan (use design-qa-reviewer-agent).",
+  "version": "0.2.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
   "homepage": "https://github.com/bhaweshtibrewal/design-lead-agent",
   "repository": "https://github.com/bhaweshtibrewal/design-lead-agent",
   "license": "Apache-2.0",
-  "keywords": ["design", "agent skill", "xtarvrse"]
+  "keywords": [
+    "design",
+    "agent skill",
+    "xtarvrse"
+  ]
 }

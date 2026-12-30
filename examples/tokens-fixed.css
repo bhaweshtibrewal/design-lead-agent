@@ -1,0 +1,12 @@
+:root {
+  --bg: #ffffff;
+  --text: #1b1b1f;
+  --text-muted: #5f6368;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141417;
+    --text: #f2f2f4;
+    --text-muted: #a6a6b0;
+  }
+}

@@ -1,13 +1,13 @@
 ---
 name: design-lead-agent
 description: >-
-  An AI design lead that owns the look and the design system of a product: tokens, components, patterns and the quality bar. Turns a design question into rendered options, reviews every screen before it ships, keeps the app and the site consistent and plans design work for designers and writers. Use it when you need a design system, a visual direction decision, a design review gate, a theme such as dark mode or a plan for design work across a team. Not for drawing individual flows and screens (use product-designer-agent) or an automated AI-tell scan (use design-qa-reviewer-agent).
+  Use when you need a design system, a visual direction decision, a design review before screens ship, a dark theme or a plan for design work across designers and writers. Turns a design question into options rendered at real size, checks every text colour against every surface in every theme with a script and keeps the app and the site consistent. Also for checking the build matches the approved design and bringing an out-of-date design doc in line with the code. Not for drawing individual flows and screens (use product-designer-agent) or for an automated AI-tell scan (use design-qa-reviewer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/design-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Design Lead Agent
@@ -171,8 +171,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `design-lead-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/design-lead-agent and opens a pull request that adds the
-  text to `skills/design-lead-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/design-lead-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
