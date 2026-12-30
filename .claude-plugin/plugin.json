@@ -1,7 +1,7 @@
 {
   "name": "design-lead-agent",
   "description": "Use when you need a design system, a visual direction decision, a design review before screens ship, a dark theme or a plan for design work across designers and writers. Turns a design question into options rendered at real size, checks every text colour against every surface in every theme with a script and keeps the app and the site consistent. Also for checking the build matches the approved design and bringing an out-of-date design doc in line with the code. Not for drawing individual flows and screens (use product-designer-agent) or for an automated AI-tell scan (use design-qa-reviewer-agent).",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
