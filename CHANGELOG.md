@@ -2,9 +2,11 @@
 
 All notable changes to Design Lead are listed here. Versions follow semantic versioning.
 
-## Unreleased
+## v0.3.0
 
 - Added `references/reference-brands.md`: using other brands as reference without copying them.
+- The README, `SKILL.md` and `AGENTS.md` point to the whole AI crew without a number, so they stay true when an agent joins.
+- `tools/check_repo.py` is the crew's current copy.
 
 ## v0.2.0
 
