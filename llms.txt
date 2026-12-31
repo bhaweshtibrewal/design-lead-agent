@@ -1,6 +1,6 @@
 # Design Lead Agent
 
-> Design Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It owns the look and design system of a product (tokens, components, patterns and the quality bar), turns design questions into rendered options and reviews every screen before it ships. Free under Apache-2.0.
+> Design Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find the text nobody can read in dark mode, with the colour that fixes it. Finds the surface a dark theme forgot, prints the nearest colour that passes and brings a starter tokens file (light and dark, type sizes, spacing) that already does. Free under Apache-2.0.
 
 Design Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/design-lead-agent. Apache-2.0. See NOTICE.
