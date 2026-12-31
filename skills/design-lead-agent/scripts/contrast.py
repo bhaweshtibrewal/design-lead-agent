@@ -713,7 +713,7 @@ def run_pairs(a, ap):
 
 def main(argv=None):
     argv = _with_crew_profile(sys.argv[1:] if argv is None else list(argv))
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__.replace("contrast.py", Path(__file__).name), formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("colours", nargs="*", metavar="FILE_OR_COLOUR", help="one tokens file. Or two colours: text then background")
     ap.add_argument("--palette", help="file with one 'name #hex' per line")
     ap.add_argument("--pairs", help="file with lines like '--text-muted on --surface'; checks only these")

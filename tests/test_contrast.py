@@ -1,5 +1,6 @@
 """Plain-assert tests for contrast.py: known WCAG pairs and the inputs that once gave a false 'all good'."""
 import contextlib
+import importlib.util
 import io
 import os
 import pathlib
@@ -9,8 +10,9 @@ import sys
 import tempfile
 
 SKILL = next((pathlib.Path(__file__).resolve().parents[1] / "skills").iterdir())
-sys.path.insert(0, str(SKILL / "scripts"))
-import contrast  # noqa: E402
+SPEC = importlib.util.spec_from_file_location("contrast", next((SKILL / "scripts").glob("contrast*.py")))
+contrast = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(contrast)
 
 
 def run(text, *flags, name="t.css", encoding="utf-8"):
