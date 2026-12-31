@@ -2,6 +2,12 @@
 
 All notable changes to Design Lead are listed here. Versions follow semantic versioning.
 
+## v0.6.1
+
+- The page has a new title: "Design Lead: one design system that works in light and dark". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.6.0
 
 - Fixed: a dark theme that changed only the page colour got no dark rows at all, so black text on a black page passed. Dark
