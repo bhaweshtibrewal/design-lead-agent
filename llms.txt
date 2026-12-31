@@ -5,7 +5,7 @@
 Design Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/design-lead-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.6.0. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/design-lead-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
@@ -26,6 +26,8 @@ Self-setup: on first use it reads .crew/profile.md and .crew/design-lead-agent.m
 - [design-system-document.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/references/design-system-document.md): reference the skill loads on demand
 - [review-checklist.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/references/review-checklist.md): reference the skill loads on demand
 - [house-look-defaults.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/references/house-look-defaults.md): reference the skill loads on demand
+- [starter-tokens.css](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/assets/starter-tokens.css): A first design system in light and dark that passes the contrast check
+- [starter-pairs.txt](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/assets/starter-pairs.txt): The button and field border pairs of the starter file
 
 ## Install
 

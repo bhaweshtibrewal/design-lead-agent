@@ -2,6 +2,20 @@
 
 All notable changes to Design Lead are listed here. Versions follow semantic versioning.
 
+## v0.6.0
+
+- Fixed: a dark theme that changed only the page colour got no dark rows at all, so black text on a black page passed. Dark
+  now inherits what it does not set and says so in the row.
+- Fixed: see-through text such as `rgba(0,0,0,.3)` was read as solid black and passed. It is laid on its surface first.
+- Fixed: `hsl()`, `oklch()` and other colours were left out without a word. hsl, oklch, oklab, `light-dark()` and bare channels
+  are read. Anything else is listed under NOT CHECKED and the run ends with exit 2. If you relied on an earlier "0 below the
+  threshold", run it again.
+- Fixed: `:root:not(.dark)` was taken for the dark theme.
+- New: `--suggest` prints the nearest colour of the same hue that passes on every surface. `--pairs` checks only the pairs you use.
+- New: names with link, label, heading or placeholder count as text. `--x-foreground` and `--on-x` are checked on `--x`.
+- New: `assets/starter-tokens.css`, a first design system in light and dark that passes the check.
+- Changed: a founder without a designer is the default. `SKILL.md` is shorter and gives a first result before it asks.
+
 ## v0.5.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

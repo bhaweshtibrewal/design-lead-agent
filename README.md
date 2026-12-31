@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/design-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/design-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,22 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Design Lead Agent** is a free, open-source AI agent skill. It owns the design system document, decision pages, parity reviews and contrast checks in every theme. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**Dark mode added in five minutes? One surface usually still has its light value.** The script finds it, computes every text
+colour on every surface and prints the nearest colour that passes:
+
+```text
+$ python3 scripts/contrast.py styles.css --only-fail --suggest
+| dark | --text | --card (not set in dark) | 1.12:1 | 4.5:1 | FAIL |
+  dark: give --card its own value first, it still has #ffffff from the light theme
+  light: --text-muted: #8e8e93 -> #76767b
+```
+
+Shortened, from the [worked example](skills/design-lead-agent/references/worked-example.md). No design yet? Start from
+`assets/starter-tokens.css`: light and dark, five text sizes and eight spaces, checked.
+
+What the script does not see: which text really sits on which surface, text over a picture or a gradient, opacity set in a
+component and colours written straight into a screen.
 
 <h3>Options at real size</h3>
 
@@ -52,22 +68,16 @@ Each designer and writer gets their own block of the plan, with the theme it cov
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The Design Lead agent owns the look, the design system and the review gate.
-
-1. **System document.** One authority, versioned, in step with the code and guard tests.
-2. **Decision pages.** Current against proposed, real pixels, Take, Keep and Mix. A working starter page ships in
-   `assets/decision-page.html`.
-3. **Parity review.** Build against approved picture at every size.
-4. **Contrast by computation.** `contrast.py` checks every text token on every surface in every theme from a CSS,
-   JSON or CSV token file and exits 1 below 4.5:1 (3:1 for large text and icons).
-5. **Review checklist.** Signal colours, type, surfaces, phone, components and anti-patterns.
-6. **Briefs.** Plan blocks for designers and writers.
-7. **Design debt.** One list with user impact, cost and owner.
-8. **House-look defaults.** One shared never-list (edge strips, trend effects, display type, eyebrow labels, theme,
-   text size) that the brand can switch off item by item.
-9. **Dashboard defaults.** Monochrome with status colour only, hairlines, small radii and motion only for real events.
-10. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/design-lead-agent.md`, detects what it can and
-    asks at most 5 questions with defaults (never a secret, never over your edits).
+1. **Contrast by computation.** `contrast.py` checks every text token on every surface in every theme from a CSS, JSON or
+   CSV file. It names what it could not read and never calls that a pass.
+2. **A colour that passes.** `--suggest` keeps the hue and moves as little as possible.
+3. **A starter look.** `assets/starter-tokens.css` with light and dark, type sizes and spacing that already pass.
+4. **Decision pages.** Current against proposed at real size with Take, Keep and Mix in `assets/decision-page.html`.
+5. **Design review.** At most seven findings, worst first, each with the place and the change.
+6. **Parity review.** Build against approved picture at 1440 and 390 px.
+7. **House defaults.** A shared never-list (edge strips, trend effects, display type, eyebrow labels, theme, text size) you
+   can switch off item by item.
+8. **With other people.** A system document, briefs for designers and writers and a debt list, for when you are more than one.
 
 </details>
 
@@ -115,29 +125,28 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
-`.crew/design-lead-agent.md` (this role's answers). If they are missing it detects what it can from your project, asks
-at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use the
-defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only the
-name of an environment variable) and never overwrites a line you edited.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by every
+crew member) and `.crew/design-lead-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. Say "skip" to use the defaults or "reconfigure" later. It never stores a secret (only the name of an environment
+variable) and never overwrites a line you edited.
 
 ## How it works
 
-1. The skill is one folder: `skills/design-lead-agent/SKILL.md` plus 4 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/design-lead-agent/SKILL.md`, reference files that load only when a step needs them, two
+   starter files and one page.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+3. It gives a first result, then asks only for what is missing.
+4. One small Python script (standard library, no network). No binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- Never describe a design choice in prose for someone to imagine. Draw it.
-- One design system, one source document. Update it instead of writing a second one.
 - Contrast is computed, never judged by eye.
+- Never describe a design choice in prose for someone to imagine. Draw it.
+- One tokens file is the design system. A screen never gets a colour or a size of its own.
+- Never invent facts, numbers or quotes.
+- The overall look, public pages and legal words change only after the founder's yes.
 
 </details>
 
@@ -291,6 +300,9 @@ Installer commands change between versions. If one fails, check it against your 
 skills/design-lead-agent/SKILL.md          the workflow (Agent Skills format)
 skills/design-lead-agent/references/       playbooks, templates and checklists the workflow loads
 skills/design-lead-agent/references/house-look-defaults.md   reference
+skills/design-lead-agent/scripts/contrast.py   contrast per theme, with a colour that passes
+skills/design-lead-agent/assets/   starter tokens, starter pairs and the decision page
+tests/                            plain-assert tests (python3 tests/run_all.py)
 AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
@@ -309,6 +321,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic turns off checks that only apply to video-study repos
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/design-lead-agent   # the skills-ref package installs agentskills
 ```
 
