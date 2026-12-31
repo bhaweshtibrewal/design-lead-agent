@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Design Lead Agent: Own the design system, decision pages and contrast checks. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Design Lead Agent: Find the text nobody can read in dark mode, with the colour that fixes it. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Design Lead Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-<h3>Find the muted text colour that fails in dark mode before your users squint at it.</h3>
+<h3>Find the text nobody can read in dark mode, with the colour that fixes it.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of contrast.py: one muted text colour fails in the light theme, then every pair passes after it is darkened." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of contrast.py: a card that stayed white in dark mode makes the text unreadable. It prints what would pass, and after the fix nothing fails." width="100%"></picture></p>
 
 </div>
 
@@ -23,9 +23,17 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>Three changes, no screen touched</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Three changes, no screen touched: quoted from the worked example" width="470">
+
+The fix goes into the colour file, so every screen gets it at once.
+
+<br clear="all">
+
 <h3>Options at real size</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Options at real size: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="Options at real size: quoted from the worked example" width="470">
 
 Choices come as rendered pages for desktop and phone in both themes, so you pick by looking.
 
@@ -33,17 +41,9 @@ Choices come as rendered pages for desktop and phone in both themes, so you pick
 
 <h3>One meaning per colour</h3>
 
-<img align="right" src="assets/row-2.svg" alt="One meaning per colour: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="One meaning per colour: quoted from the worked example" width="470">
 
 A review names the rule a screen breaks and whether it blocks the release.
-
-<br clear="all">
-
-<h3>Work split across your crew</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Work split across your crew: quoted from the worked example" width="470">
-
-Each designer and writer gets their own block of the plan, with the theme it covers.
 
 <br clear="all">
 
@@ -74,17 +74,11 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/design-lead-agent
 cd design-lead-agent/examples
-python3 ../skills/design-lead-agent/scripts/contrast.py tokens.css --only-fail
-python3 ../skills/design-lead-agent/scripts/contrast.py tokens-fixed.css
+python3 ../skills/design-lead-agent/scripts/contrast.py pebble.css --only-fail --suggest
+python3 ../skills/design-lead-agent/scripts/contrast.py pebble-fixed.css --only-fail | tail -1
 ```
 
 </details>
-
-## What the script does not do
-
-`contrast.py` does not see which text really sits on which surface, text over a picture or a gradient, opacity set in a component and
-colours written straight into a screen. No design yet? Start from `assets/starter-tokens.css`: light and dark, five text sizes and
-eight spaces, checked.
 
 ## Quick install
 
@@ -166,6 +160,17 @@ Build a current-versus-proposed page for the new dashboard header so the founder
 
 Run the contrast check on src/styles/tokens.css and tell me which dark theme pairs fail.
 ```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`contrast.py` does not see which text really sits on which surface, text over a picture or a gradient, opacity set in a component and
+colours written straight into a screen. No design yet? Start from `assets/starter-tokens.css`: light and dark, five text sizes and
+eight spaces, checked.
 
 </details>
 

@@ -1,0 +1,10 @@
+:root {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --text: #1c1c1e;
+  --text-muted: #8e8e93;
+}
+.dark {
+  --bg: #000000;
+  --text: #f2f2f7;
+}
