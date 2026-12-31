@@ -19,25 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Design Lead Agent** is a free, open-source AI agent skill. It owns the design system document, decision pages, parity reviews and contrast checks in every theme. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Design Lead Agent** is a free, open-source AI agent skill. It finds text nobody can read in either theme and the colour that fixes it, keeps the design system in one file, draws choices as pages at real size and reviews screens against written rules. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**Dark mode added in five minutes? One surface usually still has its light value.** The script finds it, computes every text
-colour on every surface and prints the nearest colour that passes:
-
-```text
-$ python3 scripts/contrast.py styles.css --only-fail --suggest
-| dark | --text | --card (not set in dark) | 1.12:1 | 4.5:1 | FAIL |
-  dark: give --card its own value first, it still has #ffffff from the light theme
-  light: --text-muted: #8e8e93 -> #76767b
-```
-
-Shortened, from the [worked example](skills/design-lead-agent/references/worked-example.md). No design yet? Start from
-`assets/starter-tokens.css`: light and dark, five text sizes and eight spaces, checked.
-
-What the script does not see: which text really sits on which surface, text over a picture or a gradient, opacity set in a
-component and colours written straight into a screen.
 
 <h3>Options at real size</h3>
 
@@ -95,6 +79,12 @@ python3 ../skills/design-lead-agent/scripts/contrast.py tokens-fixed.css
 ```
 
 </details>
+
+## What the script does not do
+
+`contrast.py` does not see which text really sits on which surface, text over a picture or a gradient, opacity set in a component and
+colours written straight into a screen. No design yet? Start from `assets/starter-tokens.css`: light and dark, five text sizes and
+eight spaces, checked.
 
 ## Quick install
 
