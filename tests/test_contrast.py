@@ -219,3 +219,44 @@ def test_scripts_run_with_no_crew_folder():
             r = subprocess.run([sys.executable, "-I", str(s), "--help"], capture_output=True, text=True, cwd=tmp, timeout=60)
             assert r.returncode == 0, (s.name, r.stderr)
         assert not os.path.exists(os.path.join(tmp, ".crew"))
+
+
+# Found in the script sweep of 2 January 2027. Each of these failed before v0.6.3.
+def test_a_colour_never_comes_back_as_its_own_repair():
+    code, out, _ = run("veil #00000080\nwhite #ffffff\nveil on white\n", "--suggest", name="palette.txt")
+    assert code == 1 and "passes with veil #" in out and "white #ffffff" not in out, out
+
+
+def test_a_name_with_two_colours_is_not_checked_in_silence():
+    text = "muted #aaaaaa\nwhite #ffffff\nmuted #333333\n"
+    code, out, _ = run(text + "muted on white\n", name="palette.txt")
+    assert code == 2 and "muted has two colours: #aaaaaa and #333333" in out, out
+    assert run(text.replace("#333333", "#AAAAAA") + "muted on white\n", name="palette.txt")[0] == 1
+
+
+def test_a_second_colour_on_a_line_is_named():
+    for line in ("ink #111111, soft #eeeeee", "ink: #111111; soft: #eeeeee", "ink #111111, soft rgb(238, 238, 238)"):
+        code, out, _ = run(line + "\nwhite #ffffff\n", "--require", "AA", name="palette.txt")
+        assert code == 2 and line in out, out
+    for line in ("ink #111111, rgb(17, 17, 17)", "ink #111111 (was #eeeeee)", "ink #111111; /* not #eeeeee */"):
+        assert run(line + "\nwhite #ffffff\n", "--require", "AA", name="palette.txt")[0] == 0, line
+
+
+def test_every_line_of_a_pairs_file_is_read_or_named():
+    with tempfile.TemporaryDirectory() as tmp:
+        p = pathlib.Path(tmp) / "pairs.txt"
+        p.write_text("# the page\ntext on bg\ntext-muted / bg\n")
+        code, out, _ = run(":root{--text:#111;--text-muted:#aaa;--bg:#fff}", "--pairs", str(p))
+        assert code == 2 and "text-muted / bg" in out, out
+        code, out, _ = run("text #111\ntext-muted #aaa\nbg #fff\n", "--pairs", str(p), name="palette.txt")
+        assert code == 2 and "text-muted / bg" in out, out
+        p.write_text("text-muted / bg\n")
+        code, _, err = run("text #111\ntext-muted #aaa\nbg #fff\n", "--pairs", str(p), name="palette.txt")
+        assert code == 2 and "has no line like" in err, err
+
+
+def test_a_short_form_of_a_typed_flag_wins_over_the_saved_answer():
+    with tempfile.TemporaryDirectory() as tmp:
+        p = pathlib.Path(tmp) / "profile.md"
+        p.write_text("contrast_level: AA-large\n")
+        assert run("a #777777\nb #ffffff\n", "--profile", str(p), "--req", "AA", name="palette.txt")[0] == 1

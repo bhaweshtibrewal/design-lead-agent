@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/design-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.2"
+  version: "0.6.3"
 ---
 
 # Design Lead Agent

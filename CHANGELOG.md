@@ -2,6 +2,16 @@
 
 All notable changes to Design Lead are listed here. Versions follow semantic versioning.
 
+## v0.6.3
+
+Fixes in `scripts/contrast.py`. Each one has a test that failed before:
+
+- With see-through text `--suggest` could offer the background its own failing colour as the repair. It now offers only a colour for the text.
+- A name that stands twice with two colours was checked with the last one only. The pair is now named as not checked.
+- A second colour on the same line was dropped without a word. The line is now named as not read.
+- Lines of a `--pairs` file that are no pair were dropped without a word. They are now named and the run does not pass.
+- A short form of a typed flag such as `--req` lost against the saved answer. What you type wins again.
+
 ## v0.6.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

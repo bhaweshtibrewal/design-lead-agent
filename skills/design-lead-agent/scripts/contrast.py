@@ -505,6 +505,14 @@ def read_pairs(lines):
     return out
 
 
+def read_pair_file(path):
+    """(pairs, lines that are no pair). Stops when there is no pair at all."""
+    lines = [(x, read_pairs([x])) for x in clean_lines(read_text(path))]
+    if not any(got for _, got in lines):
+        raise ValueError(f"{path} has no line like '--text-muted on --surface'")
+    return [p for _, got in lines for p in got], [f"{Path(path).name}: {x}" for x, got in lines if not got]
+
+
 def clean_lines(text):
     for line in text.splitlines():
         line = line.split("//")[0].strip()
@@ -517,7 +525,10 @@ def read_palette(path):
     cols, pairs, unread = [], [], []
     for line in clean_lines(read_text(path)):
         m = re.match(r"^(?:([\w .-]+?)\s*[:=]?\s*)?(#[0-9a-fA-F]+|[a-z]+\(.+\))\s*(?:$|[;,(])", line, re.I)
-        if m and parse_colour(m.group(2)):
+        more = line[m.end(2):].split("/*")[0].strip() if m else ""
+        if more[:1] in (",", ";") and re.search(r"#[0-9a-f]{3}|[\w.-][\s:=]+(?:rgb|hsl|oklch|oklab)a?\(", more, re.I):
+            unread.append(line)  # two colours on one line: say so, do not take the first and drop the second
+        elif m and parse_colour(m.group(2)):
             cols.append(((m.group(1) or m.group(2)).strip(), m.group(2)))
         elif re.search(r"\s+on\s+", line, re.I) and not re.search(r"#|\(\d", line):
             pairs += read_pairs([line])
@@ -567,7 +578,7 @@ def _with_crew_profile(argv):
             i += 1
     keys = {**_read_crew_keys(path), **_read_crew_keys(path.parent / (CREW_SLUG + ".md"))}
     for key, flag in CREW_KEYS.items():
-        if key in keys and not {"-h", "--help"} & set(rest) and not any(x == flag or x.startswith(flag + "=") for x in rest):
+        if key in keys and not {"-h", "--help"} & set(rest) and not any(len(x) > 2 and flag.startswith(x.split("=")[0]) for x in rest):
             rest += [flag, keys[key]]
     return rest
 
@@ -589,9 +600,8 @@ def run_tokens(a):
     level = a.require or "AA"
     if a.pairs:
         rows = []
-        pairs = read_pairs(clean_lines(read_text(a.pairs)))
-        if not pairs:
-            raise ValueError(f"{a.pairs} has no line like '--text-muted on --surface'")
+        pairs, odd = read_pair_file(a.pairs)
+        table.unread += odd
         for theme, names in sorted(table.colours.items()):
             if theme in table.only:
                 continue
@@ -657,15 +667,22 @@ def run_pairs(a, ap):
     if a.palette:
         cols, wanted, unread = read_palette(a.palette)
         if a.pairs:
-            wanted += read_pairs(clean_lines(read_text(a.pairs)))
-        byname = {n.lower(): (n, c) for n, c in cols}
+            more, odd = read_pair_file(a.pairs)
+            wanted, unread = wanted + more, unread + odd
+        byname, twice = {}, {}
+        for n, c in cols:
+            first = byname.setdefault(n.lower(), (n, c))
+            if parse_colour(first[1]) != parse_colour(c):
+                twice[n.lower()] = f"{n} has two colours: {first[1]} and {c}"
         if len(cols) < 2:
             report_unread(unread)
             ap.error("the palette needs at least two colours")
         if wanted:
             chosen, todo = True, []
             for t, s, large in wanted:
-                if t.lower() in byname and s.lower() in byname:
+                if t.lower() in twice or s.lower() in twice:
+                    unread.append(f"pair '{t} on {s}': {twice.get(t.lower()) or twice[s.lower()]}")
+                elif t.lower() in byname and s.lower() in byname:
                     todo.append((*byname[t.lower()], *byname[s.lower()], large))
                 else:
                     unread.append(f"pair '{t} on {s}': no colour called {s if t.lower() in byname else t}")
@@ -702,6 +719,8 @@ def run_pairs(a, ap):
             ways = []
             for n, c, other in ((n1, c1, c2), (n2, c2, c1)):
                 mine = partners.get(n) or [(other, x)]
+                if any(parse_colour(b)[3] < 1 for b, _ in mine):
+                    continue  # a see-through text changes with the colour under it
                 new = suggest(parse_colour(c), [parse_colour(b) for b, _ in mine], max(y for _, y in mine))
                 if new:
                     ways.append(f"{n} {new}")
