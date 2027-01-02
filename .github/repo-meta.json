@@ -1,5 +1,5 @@
 {
-  "description": "Design Lead Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It owns the look and design system of a product (tokens, components, patterns and the quality bar), turns design questions into rendered options and reviews every screen before it ships. Apache-2.0.",
+  "description": "Design Lead Agent: a free, open-source AI agent skill for any AI assistant or agent. It owns the look and design system of a product (tokens, components, patterns and the quality bar), turns design questions into rendered options and reviews every screen before it ships. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/design-lead-agent/",
   "topics": [
     "design-system",
@@ -12,16 +12,13 @@
     "ui-design",
     "dark-mode",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }

@@ -1,7 +1,7 @@
 {
   "name": "design-lead-agent",
   "description": "Use when a product's look needs order: a design system for a small app or site, a dark theme, a check of every text colour on every surface with a script, a design review before screens ship or a choice between a current and a proposed design. Finds the surface a dark theme forgot, prints the nearest colour that passes and brings a starter tokens file (light and dark, type sizes, spacing) that already does. Also for checking that the build matches the approved design, a visual direction decision, a plan for design work and bringing an out-of-date design doc in line with the code. Not for drawing individual flows and screens (use product-designer-agent) or for an automated AI-tell scan (use design-qa-reviewer-agent).",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
